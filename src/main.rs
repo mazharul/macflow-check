@@ -12,10 +12,10 @@ use macflow_scan::{
     Inspection, ScanContext, ScanResult, SummaryOptions,
 };
 
-const VERSION: &str = "macflow-check 0.3.0";
+const VERSION: &str = "macflow-check 0.3.1";
 
 const USAGE: &str = "\
-macflow-check 0.3.0
+macflow-check 0.3.1
 Read-only developer setup and environment scanner for macOS.
 
 USAGE:
