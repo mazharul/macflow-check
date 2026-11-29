@@ -222,13 +222,9 @@ fn is_user_library_path(p_norm: &str) -> bool {
         return true;
     }
     let parts: Vec<&str> = p_norm.split('/').filter(|s| !s.is_empty()).collect();
-    if parts.len() >= 3
+    parts.len() >= 3
         && (parts[0].eq_ignore_ascii_case("Users") || parts[0].eq_ignore_ascii_case("home"))
         && parts[2].eq_ignore_ascii_case("Library")
-    {
-        return true;
-    }
-    false
 }
 
 fn is_user_dev_root(p_norm: &str) -> bool {
@@ -330,15 +326,11 @@ fn is_project_path(p: &str) -> bool {
             return true;
         }
     }
-    if !p_norm.starts_with('/')
+    !p_norm.starts_with('/')
         && !p_norm.starts_with('~')
         && !p_norm.starts_with("$HOME")
         && !p_lower.starts_with("user")
         && !p_lower.starts_with("global")
-    {
-        return true;
-    }
-    false
 }
 
 fn is_user_path(p: &str) -> bool {
@@ -387,11 +379,7 @@ fn path_components_match(p: &str, s: &str) -> bool {
     }
 
     let p_suffix = format!("/{p_lower}");
-    if s_lower.ends_with(&p_suffix) {
-        return true;
-    }
-
-    false
+    s_lower.ends_with(&p_suffix)
 }
 
 fn finding_matches_scope(finding: &Finding, scope: &str) -> bool {
